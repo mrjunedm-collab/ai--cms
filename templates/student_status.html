@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Status - AI Complaint System</title>
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #10b981 0%, #059669 25%, #047857 50%, #065f46 75%, #064e3b 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
+            min-height: 100vh;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .status-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 32px;
+            margin: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .user-info .material-icons-round {
+            font-size: 24px;
+            color: #059669;
+        }
+        
+        .user-info span {
+            font-weight: 600;
+            color: #059669;
+        }
+        
+        .logout-btn {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: #059669;
+            color: white;
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .filter-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-title .material-icons-round {
+            font-size: 20px;
+            color: #059669;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+        
+        .complaints-section {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .complaints-list {
+            padding: 20px;
+        }
+        
+        .complaint-card {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .complaint-card:hover {
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+        }
+        
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .complaint-info {
+            flex: 1;
+        }
+        
+        .complaint-id {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .complaint-topic {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .complaint-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-teaching {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .badge-event {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+        
+        .badge-laboratory {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .badge-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+        
+        .badge-medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .badge-low {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .badge-pending {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+        }
+        
+        .badge-processing {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+        
+        .badge-resolved {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .ai-insights {
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .ai-insights-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #059669;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ai-insights-title .material-icons-round {
+            font-size: 18px;
+        }
+        
+        .ai-insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .ai-insight-item {
+            text-align: center;
+        }
+        
+        .ai-insight-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 3px;
+        }
+        
+        .ai-insight-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .complaint-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .meta-item .material-icons-round {
+            font-size: 16px;
+            color: #6b7280;
+        }
+        
+        .complaint-description {
+            font-size: 1rem;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .complaint-response {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .response-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #059669;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .response-title .material-icons-round {
+            font-size: 18px;
+        }
+        
+        .response-content {
+            font-size: 1rem;
+            color: #374151;
+            line-height: 1.6;
+        }
+        
+        .back-btn {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn:hover {
+            background: #4b5563;
+            color: white;
+        }
+        
+        .no-complaints {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+        
+        .no-complaints .material-icons-round {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #d1d5db;
+            display: block;
+        }
+        
+        .no-complaints h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .no-complaints p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .status-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .complaint-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .ai-insights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="status-container">
+        <div class="header">
+            <h1>📊 Complaint Status Tracker</h1>
+            <div class="user-info">
+                <i class="material-icons-round">school</i>
+                <span>{{ session.user }}</span>
+                <a href="/logout" class="logout-btn">
+                    <i class="material-icons-round">logout</i>
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+        <a href="/student/home" class="back-btn">
+            <i class="material-icons-round">arrow_back</i>
+            Back to Dashboard
+        </a>
+        
+        <div class="filter-section">
+            <h2 class="filter-title">
+                <i class="material-icons-round">filter_list</i>
+                Filter Complaints
+            </h2>
+            <div class="filter-group">
+                <label class="filter-label">Status:</label>
+                <select class="filter-select" id="statusFilter" onchange="filterComplaints()">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+                
+                <label class="filter-label">Category:</label>
+                <select class="filter-select" id="categoryFilter" onchange="filterComplaints()">
+                    <option value="all">All Categories</option>
+                    <option value="security">Security</option>
+                    <option value="health center">Health Center</option>
+                    <option value="maintenance">Maintenance</option>
+                    <option value="it">IT</option>
+                    <option value="sports">Sports</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="hostel">Hostel</option>
+                    <option value="cafeteria">Cafeteria</option>
+                    <option value="examination">Examination</option>
+                    <option value="library">Library</option>
+                    <option value="laboratory">Laboratory</option>
+                    <option value="teaching">Teaching</option>
+                    <option value="event">Event</option>
+                    <option value="administration">Administration</option>
+                    <option value="student affairs">Student Affairs</option>
+                </select>
+                
+                <label class="filter-label">Priority:</label>
+                <select class="filter-select" id="priorityFilter" onchange="filterComplaints()">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="complaints-section">
+            <div class="section-header">Your Complaints with AI Analysis</div>
+            <div class="complaints-list" id="complaintsList">
+                {% for complaint in complaints %}
+                <div class="complaint-card" data-status="{{ complaint.status.lower() }}" data-category="{{ complaint.category.lower() }}" data-priority="{{ complaint.priority.lower() }}">
+                    <div class="complaint-header">
+                        <div class="complaint-info">
+                            <div class="complaint-id">ID: #{{ complaint.id }}</div>
+                            <div class="complaint-topic">{{ complaint.topic }}</div>
+                            <div class="complaint-badges">
+                                <span class="badge badge-{{ complaint.category.lower() }}">
+                                    {{ complaint.category }}
+                                </span>
+                                <span class="badge badge-{{ complaint.priority.lower() }}">
+                                    {{ complaint.priority }}
+                                </span>
+                                <span class="badge badge-{{ complaint.status.lower().replace(' ', '') }}">
+                                    {{ complaint.status }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-insights">
+                        <div class="ai-insights-title">
+                            <i class="material-icons-round">psychology</i>
+                            AI Analysis
+                        </div>
+                        <div class="ai-insights-grid">
+                            <div class="ai-insight-item">
+                                <div class="ai-insight-label">Keywords</div>
+                                <div class="ai-insight-value">{{ complaint.ai_keywords[:20] if complaint.ai_keywords else 'N/A' }}{% if complaint.ai_keywords and complaint.ai_keywords|length > 20 %}...{% endif %}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="complaint-meta">
+                        <div class="meta-item">
+                            <i class="material-icons-round">schedule</i>
+                            {{ complaint.created_at.strftime('%b %d, %Y %I:%M %p') }}
+                        </div>
+                        {% if complaint.assigned_staff %}
+                        <div class="meta-item">
+                            <i class="material-icons-round">person</i>
+                            Assigned to: {{ complaint.assigned_staff.username }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="complaint-description">
+                        {{ complaint.description[:200] }}{% if complaint.description|length > 200 %}...{% endif %}
+                    </div>
+                    
+                    {% if complaint.admin_response %}
+                    <div class="complaint-response">
+                        <div class="response-title">
+                            <i class="material-icons-round">check_circle</i>
+                            Admin Response
+                        </div>
+                        <div class="response-content">{{ complaint.admin_response }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                {% if not complaints %}
+                <div class="no-complaints">
+                    <i class="material-icons-round">inbox</i>
+                    <h3>No complaints found</h3>
+                    <p>You haven't submitted any complaints yet. Click "Submit New Complaint" to get started!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function filterComplaints() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const priorityFilter = document.getElementById('priorityFilter').value;
+            const complaints = document.querySelectorAll('.complaint-card');
+            
+            complaints.forEach(complaint => {
+                const status = complaint.dataset.status;
+                const category = complaint.dataset.category;
+                const priority = complaint.dataset.priority;
+                
+                let show = true;
+                
+                if (statusFilter !== 'all' && status !== statusFilter) {
+                    show = false;
+                }
+                
+                if (categoryFilter !== 'all' && category !== categoryFilter) {
+                    show = false;
+                }
+                
+                if (priorityFilter !== 'all' && priority !== priorityFilter) {
+                    show = false;
+                }
+                
+                complaint.style.display = show ? 'block' : 'none';
+            });
+        }
+        
+        // Initialize filters on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            filterComplaints();
+        });
+    </script>
+</body>
+</html>

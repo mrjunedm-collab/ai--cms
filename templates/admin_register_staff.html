@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Staff - Admin</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 25%, #b91c1c 50%, #991b1b 75%, #7f1d1d 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
+            min-height: 100vh;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 32px;
+            margin: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 1s ease;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header h1 .material-icons-round {
+            font-size: 40px;
+            color: #22c55e;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .user-info .material-icons-round {
+            font-size: 24px;
+            color: #dc2626;
+        }
+        
+        .user-info span {
+            font-weight: 600;
+            color: #dc2626;
+        }
+        
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .back-btn {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn:hover {
+            background: #4b5563;
+            color: white;
+        }
+        
+        .register-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .form-group label .material-icons-round {
+            font-size: 20px;
+            color: #22c55e;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #f87171;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #86efac;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        /* Department Selection Styles */
+        .department-section {
+            margin-bottom: 30px;
+        }
+        
+        .department-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .department-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .add-department-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .add-department-btn:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .remove-department-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+            margin-left: auto;
+        }
+        
+        .remove-department-btn:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+        }
+        
+        .remove-department-btn .material-icons-round {
+            font-size: 16px;
+        }
+        
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .department-card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .department-card:hover {
+            border-color: #22c55e;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
+        }
+        
+        .department-card.selected {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.05);
+        }
+        
+        .department-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .department-checkbox {
+            width: 20px;
+            height: 20px;
+            accent-color: #22c55e;
+        }
+        
+        .department-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .department-description {
+            margin-top: 10px;
+        }
+        
+        .department-description p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 500px;
+            max-width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        
+        .close-btn:hover {
+            color: #1a1a1a;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .register-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .department-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="header">
+            <h1>
+                <i class="material-icons-round">person_add</i>
+                Register Staff Member
+            </h1>
+            <div class="user-info">
+                <i class="material-icons-round">admin_panel_settings</i>
+                <span>Admin</span>
+                <a href="/logout" class="logout-btn">
+                    <i class="material-icons-round">logout</i>
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+        <a href="/admin/dashboard" class="back-btn">
+            <i class="material-icons-round">arrow_back</i>
+            Back to Dashboard
+        </a>
+        
+        {% if error %}
+        <div class="error-message">
+            <i class="material-icons-round">error</i>
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        {% if success %}
+        <div class="success-message">
+            <i class="material-icons-round">check_circle</i>
+            {{ success }}
+        </div>
+        {% endif %}
+        
+        <form method="POST" action="/admin/register_staff" class="register-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="material-icons-round">person</i>
+                        Username
+                    </label>
+                    <input type="text" id="username" name="username" required placeholder="Enter username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">
+                        <i class="material-icons-round">email</i>
+                        Email
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="Enter email address">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">
+                        <i class="material-icons-round">lock</i>
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" required placeholder="Enter password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">
+                        <i class="material-icons-round">lock</i>
+                        Confirm Password
+                    </label>
+                    <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirm password">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="material-icons-round">phone</i>
+                        Phone Number
+                    </label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter phone number (optional)">
+                </div>
+            </div>
+            
+            <!-- Department Selection Section -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3>
+                        <i class="material-icons-round">business</i>
+                        Department Assignment
+                    </h3>
+                    <button type="button" class="add-department-btn" onclick="openModal()">
+                        <i class="material-icons-round">add</i>
+                        Add Department
+                    </button>
+                </div>
+                
+                <div class="department-grid">
+                    {% for dept in departments %}
+                    <div class="department-card" onclick="toggleDepartment(this, '{{ dept.name }}')">
+                        <div class="department-card-header">
+                            <input type="checkbox" class="department-checkbox" name="departments" value="{{ dept.name }}" onchange="event.stopPropagation()">
+                            <div class="department-name">{{ dept.name }}</div>
+                            <a href="/admin/force_remove_department/{{ dept.id }}" class="remove-department-btn" title="Remove Department" onclick="return confirm('Are you sure you want to remove {{ dept.name }} department?')" style="text-decoration: none;">
+                                <i class="material-icons-round">delete</i>
+                            </a>
+                        </div>
+                        <div class="department-description">
+                            <p>{{ dept.description }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                <i class="material-icons-round">person_add</i>
+                Register Staff Member
+            </button>
+        </form>
+    </div>
+    
+    <!-- Add Department Modal -->
+    <div id="addDepartmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Department</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="addDepartmentForm">
+                <div class="form-group">
+                    <label for="newDeptName">Department Name</label>
+                    <input type="text" id="newDeptName" name="name" required placeholder="Enter department name">
+                </div>
+                <div class="form-group">
+                    <label for="newDeptKeywords">Keywords (comma-separated)</label>
+                    <input type="text" id="newDeptKeywords" name="keywords" placeholder="e.g., teaching, classroom, professor">
+                </div>
+                <div class="form-group">
+                    <label for="newDeptDescription">Description</label>
+                    <input type="text" id="newDeptDescription" name="description" placeholder="Department description">
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="material-icons-round">add</i>
+                    Add Department
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        function toggleDepartment(card, deptName) {
+            const checkbox = card.querySelector('.department-checkbox');
+            checkbox.checked = !checkbox.checked;
+            card.classList.toggle('selected');
+        }
+        
+        function openModal() {
+            document.getElementById('addDepartmentModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('addDepartmentModal').style.display = 'none';
+        }
+        
+        // Handle add department form
+        document.getElementById('addDepartmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {
+                name: formData.get('name'),
+                keywords: formData.get('keywords'),
+                description: formData.get('description')
+            };
+            
+            fetch('/admin/add_department', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    closeModal();
+                    location.reload(); // Reload to show new department
+                } else {
+                    alert('Error adding department: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error adding department');
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('addDepartmentModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

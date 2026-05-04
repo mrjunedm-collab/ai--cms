@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - AI Complaint System</title>
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+            min-height: 100vh;
+            color: #1a1a1a;
+        }
+        
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .profile-header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .admin-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        }
+        
+        .admin-avatar .material-icons-round {
+            font-size: 48px;
+            color: white;
+        }
+        
+        .admin-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        
+        .admin-info p {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .admin-badge .material-icons-round {
+            font-size: 16px;
+            margin-right: 6px;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .email-icon {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+        }
+        
+        .password-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .card-icon .material-icons-round {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .current-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+        
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(239, 68, 68, 0.4);
+        }
+        
+        .submit-btn .material-icons-round {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        .security-notice {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #dc2626;
+            line-height: 1.5;
+        }
+        
+        .security-notice .material-icons-round {
+            font-size: 16px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        
+        .flash-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #dc2626;
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #059669;
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            color: #374151;
+        }
+        
+        .back-btn .material-icons-round {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-container {
+                padding: 15px;
+            }
+            
+            .profile-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <a href="/admin/dashboard" class="back-btn">
+            <i class="material-icons-round">arrow_back</i>
+            Back to Dashboard
+        </a>
+        
+        <div class="profile-header">
+            <div class="header-content">
+                <div class="admin-avatar">
+                    <i class="material-icons-round">admin_panel_settings</i>
+                </div>
+                <div class="admin-info">
+                    <h1>Admin Profile</h1>
+                    <p><i class="material-icons-round" style="font-size: 16px; vertical-align: middle; margin-right: 5px;">person</i> {{ admin.username }}</p>
+                    <p><i class="material-icons-round" style="font-size: 16px; vertical-align: middle; margin-right: 5px;">email</i> {{ admin.email }}</p>
+                    <div class="admin-badge">
+                        <i class="material-icons-round">verified</i>
+                        System Administrator
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                {% if 'success' in message.lower() %}
+                    <div class="success-message">{{ message }}</div>
+                {% else %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+        
+        <div class="profile-grid">
+            <!-- Email Change Card -->
+            <div class="profile-card">
+                <div class="card-header">
+                    <div class="card-icon email-icon">
+                        <i class="material-icons-round">email</i>
+                    </div>
+                    <h2 class="card-title">Change Email</h2>
+                </div>
+                
+                <div class="current-info">
+                    <div class="info-label">Current Email</div>
+                    <div class="info-value">{{ admin.email }}</div>
+                </div>
+                
+                <!-- Step 1: Send OTP -->
+                <div id="email-otp-step" class="otp-step">
+                    <form method="POST" action="/admin/send_otp" id="email-otp-form">
+                        <input type="hidden" name="purpose" value="email_change">
+                        <input type="hidden" name="email" value="{{ admin.email }}">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Verification Required</label>
+                            <p style="color: #666; margin-bottom: 15px;">For security, OTP will be sent to your current email ({{ admin.email }}) before you can change it.</p>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="material-icons-round">security</i>
+                            Send OTP to Current Email
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Step 2: Change Email (hidden initially) -->
+                <div id="email-change-step" class="change-step" style="display: none;">
+                    <form method="POST" action="/admin/update_email" id="email-change-form">
+                        <input type="hidden" name="email" value="{{ admin.email }}">
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="current_email">Current Email Address</label>
+                            <input type="email" id="current_email" value="{{ admin.email }}" class="form-input" readonly style="background-color: #f8f9fa; cursor: not-allowed;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="new_email">New Email Address</label>
+                            <input type="email" id="new_email" name="new_email" class="form-input" placeholder="Enter new email address" required>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="material-icons-round">email</i>
+                            Update Email
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="security-notice">
+                    <i class="material-icons-round">info</i>
+                    OTP verification is required before changing your email address.
+                </div>
+            </div>
+            
+            <!-- Password Change Card -->
+            <div class="profile-card">
+                <div class="card-header">
+                    <div class="card-icon password-icon">
+                        <i class="material-icons-round">lock</i>
+                    </div>
+                    <h2 class="card-title">Change Password</h2>
+                </div>
+                
+                <div class="current-info">
+                    <div class="info-label">Current Password</div>
+                    <div class="info-value">********</div>
+                </div>
+                
+                <!-- Step 1: Send OTP -->
+                <div id="password-otp-step" class="otp-step">
+                    <form method="POST" action="/admin/send_otp" id="password-otp-form">
+                        <input type="hidden" name="purpose" value="password_change">
+                        <input type="hidden" name="email" value="{{ admin.email }}">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Verification Required</label>
+                            <p style="color: #666; margin-bottom: 15px;">For security, OTP will be sent to your email ({{ admin.email }}) before you can change your password.</p>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="material-icons-round">security</i>
+                            Send OTP to Verify
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Step 2: Change Password (hidden initially) -->
+                <div id="password-change-step" class="change-step" style="display: none;">
+                    <form method="POST" action="/admin/update_password" id="password-change-form">
+                        <input type="hidden" name="email" value="{{ admin.email }}">
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="new_password">New Password</label>
+                            <input type="password" id="new_password" name="new_password" class="form-input" placeholder="Enter new password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="confirm_password">Confirm New Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" class="form-input" placeholder="Confirm new password" required>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="material-icons-round">lock</i>
+                            Update Password
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="security-notice">
+                    <i class="material-icons-round">info</i>
+                    OTP verification is required before changing your password.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Handle OTP form submissions
+        document.getElementById('email-otp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            fetch('/admin/send_otp', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Redirect to OTP verification page
+                    window.location.href = data.redirect;
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        });
+
+        document.getElementById('password-otp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            fetch('/admin/send_otp', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Redirect to OTP verification page
+                    window.location.href = data.redirect;
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        });
+
+        // Check if OTP verification was successful and show change forms
+        function checkOtpVerification() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const purpose = urlParams.get('purpose');
+            const email = urlParams.get('email');
+            const verified = urlParams.get('verified');
+            
+            if (verified === 'true' && email === '{{ admin.email }}') {
+                if (purpose === 'email_change') {
+                    // Show email change form
+                    document.getElementById('email-otp-step').style.display = 'none';
+                    document.getElementById('email-change-step').style.display = 'block';
+                } else if (purpose === 'password_change') {
+                    // Show password change form
+                    document.getElementById('password-otp-step').style.display = 'none';
+                    document.getElementById('password-change-step').style.display = 'block';
+                }
+            }
+        }
+
+        // Check OTP verification on page load
+        checkOtpVerification();
+
+        // Handle email change form submission
+        document.getElementById('email-change-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            fetch('/admin/update_email', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Email updated successfully!');
+                    window.location.href = data.redirect;
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        });
+
+        // Handle password change form submission
+        document.getElementById('password-change-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            fetch('/admin/update_password', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Password updated successfully!');
+                    window.location.href = data.redirect;
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        });
+
+        // Password confirmation validation
+        document.getElementById('confirm_password').addEventListener('input', function() {
+            const newPassword = document.getElementById('new_password').value;
+            const confirmPassword = this.value;
+            
+            if (newPassword !== confirmPassword) {
+                this.setCustomValidity('Passwords do not match');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+        
+        // Email validation
+        document.getElementById('new_email').addEventListener('input', function() {
+            const email = this.value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                this.setCustomValidity('Please enter a valid email address');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>

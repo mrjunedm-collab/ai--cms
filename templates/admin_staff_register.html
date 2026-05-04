@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Staff Member - Admin Dashboard</title>
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 25%, #b91c1c 50%, #991b1b 75%, #7f1d1d 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
+            min-height: 100vh;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 32px;
+            margin: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 1s ease;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .user-info .material-icons-round {
+            font-size: 24px;
+            color: #dc2626;
+        }
+        
+        .user-info span {
+            font-weight: 600;
+            color: #dc2626;
+        }
+        
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+            background: #ffffff;
+        }
+        
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .departments-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .category-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .category-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-color: #dc2626;
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .category-icon-large {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .category-icon-large .material-icons-round {
+            font-size: 28px;
+            color: white;
+        }
+        
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+        
+        .category-items {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .category-option {
+            display: flex;
+            align-items: center;
+            padding: 16px 18px;
+            border: 2px solid #f3f4f6;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        .category-option:hover {
+            border-color: #dc2626;
+            background: rgba(239, 68, 68, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .category-option.selected {
+            border-color: #dc2626;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.15);
+        }
+        
+        .category-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: #dc2626;
+            cursor: pointer;
+        }
+        
+        .dept-icon {
+            font-size: 22px;
+            color: #6b7280;
+            margin-right: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .category-option:hover .dept-icon {
+            color: #dc2626;
+            transform: scale(1.1);
+        }
+        
+        .category-option.selected .dept-icon {
+            color: #dc2626;
+        }
+        
+        .dept-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.8s, height 0.8s;
+        }
+        
+        .submit-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(239, 68, 68, 0.4);
+        }
+        
+        .submit-btn .material-icons-round {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .back-btn {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn:hover {
+            background: #4b5563;
+            color: white;
+        }
+        
+        .flash-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #059669;
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .info-box {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .info-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #dc2626;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-title .material-icons-round {
+            font-size: 20px;
+        }
+        
+        .info-text {
+            font-size: 1rem;
+            color: #374151;
+            line-height: 1.6;
+        }
+        
+        .add-department-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+        }
+        
+        .add-department-form {
+            margin-bottom: 15px;
+        }
+        
+        .add-department-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .add-department-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .add-department-btn:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+        
+        .cancel-department-btn {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .cancel-department-btn:hover {
+            background: #4b5563;
+            color: white;
+        }
+        
+        .show-add-department-btn {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .show-add-department-btn:hover {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .register-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="header">
+            <h1>Register Staff Member</h1>
+            <div class="user-info">
+                <i class="material-icons-round">admin_panel_settings</i>
+                <span>{{ session.user }}</span>
+                <a href="/logout" class="logout-btn">
+                    <i class="material-icons-round">logout</i>
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-message">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %}
+        
+        <a href="/admin/dashboard" class="back-btn">
+            <i class="material-icons-round">arrow_back</i>
+            Back to Admin Dashboard
+        </a>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input type="text" id="username" name="username" class="form-input" placeholder="Choose a username for staff" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="Enter staff email address" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-input" placeholder="Create a strong password" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" class="form-input" placeholder="Confirm the password" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="phone">Phone (Optional)</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="Staff phone number">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Select Departments *</label>
+                <div class="info-box">
+                    <h3 class="info-title">
+                        <i class="material-icons-round">info</i>
+                        Department Assignment
+                    </h3>
+                    <p class="info-text">
+                        Select the departments this staff member will handle. They will be assigned complaints from these departments.
+                        Choose all that apply to their role. <strong>At least one department is required.</strong>
+                    </p>
+                </div>
+                
+                <!-- Departments - Beautiful Categories -->
+                <div class="departments-container">
+                    <!-- Academic Category -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <div class="category-icon-large">
+                                <i class="material-icons-round">school</i>
+                            </div>
+                            <h3 class="category-title">Academic</h3>
+                        </div>
+                        <div class="category-items">
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Teaching">
+                                <span class="dept-icon">School</span>
+                                <span class="dept-name">Teaching</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Library">
+                                <span class="dept-icon">MenuBook</span>
+                                <span class="dept-name">Library</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Laboratory">
+                                <span class="dept-icon">Science</span>
+                                <span class="dept-name">Laboratory</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Student Services Category -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <div class="category-icon-large">
+                                <i class="material-icons-round">support_agent</i>
+                            </div>
+                            <h3 class="category-title">Student Services</h3>
+                        </div>
+                        <div class="category-items">
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Hostel">
+                                <span class="dept-icon">Home</span>
+                                <span class="dept-name">Hostel</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Cafeteria">
+                                <span class="dept-icon">Restaurant</span>
+                                <span class="dept-name">Cafeteria</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Health">
+                                <span class="dept-icon">LocalHospital</span>
+                                <span class="dept-name">Health</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Campus Life Category -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <div class="category-icon-large">
+                                <i class="material-icons-round">celebration</i>
+                            </div>
+                            <h3 class="category-title">Campus Life</h3>
+                        </div>
+                        <div class="category-items">
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Sports">
+                                <span class="dept-icon">SportsSoccer</span>
+                                <span class="dept-name">Sports</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Event">
+                                <span class="dept-icon">Event</span>
+                                <span class="dept-name">Event</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Transportation">
+                                <span class="dept-icon">DirectionsBus</span>
+                                <span class="dept-name">Transportation</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Operations Category -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <div class="category-icon-large">
+                                <i class="material-icons-round">business</i>
+                            </div>
+                            <h3 class="category-title">Operations</h3>
+                        </div>
+                        <div class="category-items">
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Infrastructure">
+                                <span class="dept-icon">Domain</span>
+                                <span class="dept-name">Infrastructure</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Technology">
+                                <span class="dept-icon">Computer</span>
+                                <span class="dept-name">Technology</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Security">
+                                <span class="dept-icon">Security</span>
+                                <span class="dept-name">Security</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Administration Category -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <div class="category-icon-large">
+                                <i class="material-icons-round">account_balance</i>
+                            </div>
+                            <h3 class="category-title">Administration</h3>
+                        </div>
+                        <div class="category-items">
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Administrative">
+                                <span class="dept-icon">Description</span>
+                                <span class="dept-name">Administrative</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Financial">
+                                <span class="dept-icon">AccountBalance</span>
+                                <span class="dept-name">Financial</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" name="departments" value="Other">
+                                <span class="dept-icon">MoreHoriz</span>
+                                <span class="dept-name">Other</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Add New Department Option -->
+                <div class="add-department-section">
+                    <div class="add-department-form" id="add-department-form" style="display: none;">
+                        <div class="form-group">
+                            <input type="text" id="new-department-name" class="form-input" 
+                                   placeholder="Enter new department name...">
+                        </div>
+                        <div class="add-department-buttons">
+                            <button type="button" class="add-department-btn" onclick="addNewDepartment()">
+                                <i class="material-icons-round">add</i>
+                                Add Department
+                            </button>
+                            <button type="button" class="cancel-department-btn" onclick="cancelAddDepartment()">
+                                <i class="material-icons-round">close</i>
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="show-add-department-btn" onclick="showAddDepartmentForm()">
+                        <i class="material-icons-round">add_circle</i>
+                        Add New Department
+                    </button>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                <i class="material-icons-round">person_add</i>
+                Register Staff Member
+            </button>
+        </form>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.category-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.classList.toggle('selected');
+            });
+        });
+        
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const checkboxes = document.querySelectorAll('input[name="departments"]:checked');
+            if (checkboxes.length === 0) {
+                e.preventDefault();
+                alert('Please select at least one department for the staff member.');
+                return false;
+            }
+            return true;
+        });
+        
+        // Department addition functionality
+        function showAddDepartmentForm() {
+            document.getElementById('add-department-form').style.display = 'block';
+            document.querySelector('.show-add-department-btn').style.display = 'none';
+            document.getElementById('new-department-name').focus();
+        }
+        
+        function cancelAddDepartment() {
+            document.getElementById('add-department-form').style.display = 'none';
+            document.querySelector('.show-add-department-btn').style.display = 'flex';
+            document.getElementById('new-department-name').value = '';
+        }
+        
+        function addNewDepartment() {
+            const departmentName = document.getElementById('new-department-name').value.trim();
+            
+            if (!departmentName) {
+                alert('Please enter a department name');
+                return;
+            }
+            
+            // Check if department already exists
+            const existingDepartments = Array.from(document.querySelectorAll('input[name="departments"]'))
+                .map(input => input.value.toLowerCase());
+            
+            if (existingDepartments.includes(departmentName.toLowerCase())) {
+                alert('Department already exists');
+                return;
+            }
+            
+            // Add new department to the list
+            const departmentsGrid = document.getElementById('dynamic-departments');
+            const newDepartmentLabel = document.createElement('label');
+            newDepartmentLabel.className = 'category-option selected';
+            newDepartmentLabel.innerHTML = `
+                <input type="checkbox" name="departments" value="${departmentName}" checked>
+                <span class="category-icon">New</span>
+                <span class="category-label">${departmentName}</span>
+            `;
+            
+            departmentsGrid.appendChild(newDepartmentLabel);
+            
+            // Add click event to new department
+            newDepartmentLabel.addEventListener('click', function() {
+                this.classList.toggle('selected');
+            });
+            
+            // Reset form
+            cancelAddDepartment();
+            
+            // Show success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'flash-message';
+            successMessage.textContent = `Department "${departmentName}" added successfully!`;
+            successMessage.style.background = 'rgba(16, 185, 129, 0.1)';
+            successMessage.style.color = '#059669';
+            successMessage.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+            successMessage.style.padding = '16px 24px';
+            successMessage.style.borderRadius = '12px';
+            successMessage.style.marginBottom = '20px';
+            successMessage.style.textAlign = 'center';
+            successMessage.style.fontSize = '1rem';
+            successMessage.style.fontWeight = '500';
+            
+            const form = document.querySelector('form');
+            form.insertBefore(successMessage, form.firstChild);
+            
+            // Remove success message after 3 seconds
+            setTimeout(() => {
+                if (successMessage.parentNode) {
+                    successMessage.parentNode.removeChild(successMessage);
+                }
+            }, 3000);
+        }
+        
+        // Handle Enter key in department name input
+        document.getElementById('new-department-name').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addNewDepartment();
+            }
+        });
+    </script>
+</body>
+</html>

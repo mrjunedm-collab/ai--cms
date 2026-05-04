@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - AI Complaint System</title>
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 25%, #1e3a8a 50%, #1e293b 75%, #0f172a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
+            min-height: 100vh;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 32px;
+            margin: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .user-info .material-icons-round {
+            font-size: 24px;
+            color: #1e40af;
+        }
+        
+        .user-info span {
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        .privacy-notice {
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .privacy-notice h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .privacy-notice h3 .material-icons-round {
+            font-size: 20px;
+        }
+        
+        .privacy-notice p {
+            font-size: 1rem;
+            color: #374151;
+            line-height: 1.6;
+        }
+        
+        .department-filter {
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .department-filter h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .department-filter h3 .material-icons-round {
+            font-size: 20px;
+        }
+        
+        .filter-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: white;
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            gap: 8px;
+        }
+        
+        .filter-btn:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+        
+        .filter-btn.active {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+        }
+        
+        .filter-btn .material-icons-round {
+            font-size: 18px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff, #f9fafb);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .stat-icon .material-icons-round {
+            font-size: 28px;
+            color: white;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .complaints-section {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .complaints-list {
+            padding: 20px;
+        }
+        
+        .complaint-card {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .complaint-card:hover {
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+        }
+        
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .complaint-info {
+            flex: 1;
+        }
+        
+        .complaint-id {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .complaint-topic {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .complaint-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-teaching {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .badge-event {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+        
+        .badge-laboratory {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .badge-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+        
+        .badge-medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .badge-low {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .badge-pending {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+        }
+        
+        .badge-processing {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+        
+        .badge-resolved {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .ai-insights {
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .ai-insights-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ai-insights-title .material-icons-round {
+            font-size: 18px;
+        }
+        
+        .ai-insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .ai-insight-item {
+            text-align: center;
+        }
+        
+        .ai-insight-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 3px;
+        }
+        
+        .ai-insight-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .complaint-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .meta-item .material-icons-round {
+            font-size: 16px;
+            color: #6b7280;
+        }
+        
+        .complaint-description {
+            font-size: 1rem;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-accept {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .btn-accept:hover {
+            background: #059669;
+            color: white;
+        }
+        
+        .btn-resolve {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+        
+        .btn-resolve:hover {
+            background: #1e40af;
+            color: white;
+        }
+        
+        .logout-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: #1e40af;
+            color: white;
+        }
+        
+        .no-complaints {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+        
+        .no-complaints .material-icons-round {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #d1d5db;
+            display: block;
+        }
+        
+        .no-complaints h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .no-complaints p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .complaint-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>👨‍💼 Staff Dashboard</h1>
+            <div class="user-info">
+                <i class="material-icons-round">support_agent</i>
+                <span>{{ session.user }}</span>
+                <a href="/logout" class="logout-btn">
+                    <i class="material-icons-round">logout</i>
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+        <div class="privacy-notice">
+            <h3>
+                <i class="material-icons-round">privacy_tip</i>
+                Privacy Protection
+            </h3>
+            <p>Student personal information is protected. You can only see complaint details relevant to your department. Student identities are anonymized for privacy.</p>
+        </div>
+        
+        <div class="department-filter">
+            <h3>
+                <i class="material-icons-round">filter_list</i>
+                Filter by Department
+            </h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-department="all" onclick="filterComplaints('all')">
+                    <i class="material-icons-round">apps</i>
+                    All Complaints
+                </button>
+                {% for department in user.department.split(',') %}
+                {% if department.strip() %}
+                <button class="filter-btn" data-department="{{ department.strip() }}" onclick="filterComplaints('{{ department.strip() }}')">
+                    <i class="material-icons-round">
+                        {% if department.strip() == 'Security' %}security
+                        {% elif department.strip() == 'Health Center' %}local_hospital
+                        {% elif department.strip() == 'Maintenance' %}build
+                        {% elif department.strip() == 'IT' %}computer
+                        {% elif department.strip() == 'Sports' %}sports_soccer
+                        {% elif department.strip() == 'Transportation' %}directions_bus
+                        {% elif department.strip() == 'Hostel' %}home
+                        {% elif department.strip() == 'Cafeteria' %}restaurant
+                        {% elif department.strip() == 'Examination' %}assignment
+                        {% elif department.strip() == 'Library' %}menu_book
+                        {% elif department.strip() == 'Laboratory' %}science
+                        {% elif department.strip() == 'Teaching' %}school
+                        {% elif department.strip() == 'Event' %}event
+                        {% elif department.strip() == 'Administration' %}description
+                        {% elif department.strip() == 'Student Affairs' %}people
+                        {% else %}more_horiz
+                        {% endif %}
+                    </i>
+                    {{ department.strip() }}
+                </button>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons-round">assignment</i>
+                </div>
+                <div class="stat-value">{{ assigned_complaints }}</div>
+                <div class="stat-label">Assigned Complaints</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons-round">pending_actions</i>
+                </div>
+                <div class="stat-value">{{ pending_complaints }}</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons-round">autorenew</i>
+                </div>
+                <div class="stat-value">{{ processing_complaints }}</div>
+                <div class="stat-label">Processing</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons-round">check_circle</i>
+                </div>
+                <div class="stat-value">{{ resolved_complaints }}</div>
+                <div class="stat-label">Resolved</div>
+            </div>
+        </div>
+        
+        <div class="complaints-section">
+            <div class="section-header">Assigned Complaints with AI Insights</div>
+            <div class="complaints-list">
+                {% for complaint in complaints %}
+                <div class="complaint-card" data-category="{{ complaint.category }}" data-status="{{ complaint.status }}">
+                    <div class="complaint-header">
+                        <div class="complaint-info">
+                            <div class="complaint-id">ID: #{{ complaint.id }}</div>
+                            <div class="complaint-topic">{{ complaint.topic }}</div>
+                            <div class="complaint-badges">
+                                <span class="badge badge-{{ complaint.category.lower() }}">
+                                    {{ complaint.category }}
+                                </span>
+                                <span class="badge badge-{{ complaint.priority.lower() }}">
+                                    {{ complaint.priority }}
+                                </span>
+                                <span class="badge badge-{{ complaint.status.lower().replace(' ', '') }}">
+                                    {{ complaint.status }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-insights">
+                        <div class="ai-insights-title">
+                            <i class="material-icons-round">psychology</i>
+                            AI Analysis
+                        </div>
+                        <div class="ai-insights-grid">
+                            <div class="ai-insight-item">
+                                <div class="ai-insight-label">Keywords</div>
+                                <div class="ai-insight-value">{{ complaint.ai_keywords[:15] if complaint.ai_keywords else 'N/A' }}{% if complaint.ai_keywords and complaint.ai_keywords|length > 15 %}...{% endif %}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="complaint-meta">
+                        <div class="meta-item">
+                            <i class="material-icons-round">schedule</i>
+                            {{ complaint.created_at.strftime('%b %d, %Y %I:%M %p') }}
+                        </div>
+                        {% if not complaint.is_anonymous %}
+                        <div class="meta-item">
+                            <i class="material-icons-round">person</i>
+                            Student: {{ complaint.user_name }}
+                        </div>
+                        {% else %}
+                        <div class="meta-item">
+                            <i class="material-icons-round">visibility_off</i>
+                            Anonymous Complaint
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="complaint-description">
+                        {{ complaint.description[:200] }}{% if complaint.description|length > 200 %}...{% endif %}
+                    </div>
+                    
+                    <div class="action-buttons">
+                        {% if complaint.status == 'Pending' %}
+                        <a href="/staff/accept/{{ complaint.id }}" class="btn btn-accept">
+                            <i class="material-icons-round">check_circle</i>
+                            Accept
+                        </a>
+                        {% endif %}
+                        
+                        {% if complaint.status in ['Pending', 'Processing'] %}
+                        <a href="/staff/resolve/{{ complaint.id }}" class="btn btn-resolve">
+                            <i class="material-icons-round">task_alt</i>
+                            Resolve
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                
+                {% if not complaints %}
+                <div class="no-complaints">
+                    <i class="material-icons-round">inbox</i>
+                    <h3>No complaints assigned</h3>
+                    <p>No complaints have been assigned to you yet. Check back later for new assignments.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Filter complaints by department
+        function filterComplaints(department) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-department="${department}"]`).classList.add('active');
+            
+            // Filter complaint cards
+            const complaintCards = document.querySelectorAll('.complaint-card');
+            
+            complaintCards.forEach(card => {
+                const cardCategory = card.dataset.category;
+                
+                if (department === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    // Check if this staff member handles this department
+                    const staffDepartments = '{{ user.department }}'.split(', ');
+                    if (staffDepartments.includes(department) && cardCategory === department) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Update statistics
+            updateStatistics(department);
+        }
+        
+        // Update statistics based on filter
+        function updateStatistics(department) {
+            const complaintCards = document.querySelectorAll('.complaint-card[style*="block"]');
+            
+            let pending = 0, processing = 0, resolved = 0;
+            
+            complaintCards.forEach(card => {
+                const status = card.dataset.status;
+                if (status === 'Pending') pending++;
+                else if (status === 'Processing') processing++;
+                else if (status === 'Resolved') resolved++;
+            });
+            
+            // Update stat cards
+            document.querySelector('.stat-value').textContent = complaintCards.length;
+            document.querySelectorAll('.stat-value')[1].textContent = pending;
+            document.querySelectorAll('.stat-value')[2].textContent = processing;
+            document.querySelectorAll('.stat-value')[3].textContent = resolved;
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add data attributes to complaint cards
+            const complaintCards = document.querySelectorAll('.complaint-card');
+            complaintCards.forEach(card => {
+                // This would be set by the template
+                // card.dataset.category = 'Teaching';
+                // card.dataset.status = 'Pending';
+            });
+        });
+    </script>
+</body>
+</html>

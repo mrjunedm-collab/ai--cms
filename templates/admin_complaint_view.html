@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details - Admin Dashboard</title>
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 25%, #b91c1c 50%, #991b1b 75%, #7f1d1d 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
+            min-height: 100vh;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .view-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 32px;
+            margin: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 1s ease;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .user-info .material-icons-round {
+            font-size: 24px;
+            color: #dc2626;
+        }
+        
+        .user-info span {
+            font-weight: 600;
+            color: #dc2626;
+        }
+        
+        .complaint-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title .material-icons-round {
+            font-size: 24px;
+            color: #dc2626;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+        
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: right;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-teaching {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .badge-event {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+        
+        .badge-laboratory {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .badge-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+        
+        .badge-medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .badge-low {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .badge-pending {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+        }
+        
+        .badge-processing {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+        
+        .badge-resolved {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .ai-analysis {
+            background: rgba(239, 68, 68, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .ai-analysis-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #dc2626;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ai-analysis-title .material-icons-round {
+            font-size: 20px;
+        }
+        
+        .ai-analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .ai-analysis-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .ai-analysis-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .ai-analysis-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .category-update-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+        
+        .category-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .form-select {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        
+        .form-select:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+        
+        .form-textarea {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+        
+        .current-category {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flash-message {
+            margin-bottom: 30px;
+        }
+        
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #059669;
+        }
+        
+        .alert-success .material-icons-round {
+            color: #059669;
+        }
+        
+        .description-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+        
+        .description-content {
+            font-size: 1.1rem;
+            color: #374151;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        
+        .response-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+        
+        .response-content {
+            font-size: 1.1rem;
+            color: #374151;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            background: rgba(16, 185, 129, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(107, 114, 128, 0.1);
+            color: #4b5563;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(75, 85, 99, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+        
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+            color: white;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .view-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .complaint-details {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="view-container">
+        <div class="header">
+            <h1>📋 Complaint Details #{{ complaint.id }}</h1>
+            <div class="user-info">
+                <i class="material-icons-round">admin_panel_settings</i>
+                <span>{{ session.user }}</span>
+                <a href="/logout" class="logout-btn">
+                    <i class="material-icons-round">logout</i>
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-message">
+                {% for message in messages %}
+                    <div class="alert alert-success">
+                        <i class="material-icons-round">check_circle</i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %}
+        
+        <div class="complaint-details">
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="material-icons-round">info</i>
+                    Basic Information
+                </h2>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Complaint ID</span>
+                    <span class="detail-value">#{{ complaint.id }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Topic</span>
+                    <span class="detail-value">{{ complaint.topic }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Category</span>
+                    <span class="detail-value">
+                        <span class="badge badge-{{ complaint.category.lower() }}">
+                            {{ complaint.category }}
+                        </span>
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Priority</span>
+                    <span class="detail-value">
+                        <span class="badge badge-{{ complaint.priority.lower() }}">
+                            {{ complaint.priority }}
+                        </span>
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value">
+                        <span class="badge badge-{{ complaint.status.lower().replace(' ', '') }}">
+                            {{ complaint.status }}
+                        </span>
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Submitted</span>
+                    <span class="detail-value">{{ complaint.created_at.strftime('%b %d, %Y %I:%M %p') }}</span>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="material-icons-round">assignment</i>
+                    Assignment Information
+                </h2>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Assigned Staff</span>
+                    <span class="detail-value">
+                        {% if complaint.assigned_staff %}
+                            {{ complaint.assigned_staff.username }}
+                        {% else %}
+                            <span style="color: #6b7280;">Not Assigned</span>
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Last Updated</span>
+                    <span class="detail-value">{{ complaint.updated_at.strftime('%b %d, %Y %I:%M %p') }}</span>
+                </div>
+                
+                {% if complaint.resolved_at %}
+                <div class="detail-item">
+                    <span class="detail-label">Resolved At</span>
+                    <span class="detail-value">{{ complaint.resolved_at.strftime('%b %d, %Y %I:%M %p') }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="ai-analysis">
+            <h3 class="ai-analysis-title">
+                <i class="material-icons-round">psychology</i>
+                AI Analysis Results
+            </h3>
+            <div class="ai-analysis-grid">
+                <div class="ai-analysis-item">
+                    <div class="ai-analysis-label">Detected Keywords</div>
+                    <div class="ai-analysis-value">{{ complaint.ai_keywords or 'None detected' }}</div>
+                </div>
+                
+                <div class="ai-analysis-item">
+                    <div class="ai-analysis-label">AI Category</div>
+                    <div class="ai-analysis-value">{{ complaint.category }}</div>
+                </div>
+                
+                <div class="ai-analysis-item">
+                    <div class="ai-analysis-label">AI Priority</div>
+                    <div class="ai-analysis-value">{{ complaint.priority }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-update-section">
+            <h3 class="section-title">
+                <i class="material-icons-round">category</i>
+                Update Complaint Category
+            </h3>
+            <form method="POST" action="/admin/update-category/{{ complaint.id }}" class="category-form">
+                <div class="form-group">
+                    <label class="form-label">Current Category</label>
+                    <div class="current-category">
+                        <span class="badge badge-{{ complaint.category.lower() }}">{{ complaint.category }}</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="new_category">Change Category To:</label>
+                    <select id="new_category" name="new_category" class="form-select">
+                        <option value="{{ complaint.category }}" selected>{{ complaint.category }} (Current)</option>
+                        <option value="Teaching">📚 Teaching Complaint</option>
+                        <option value="Sports">⚽ Sports Complaint</option>
+                        <option value="Event">🎉 Event Complaint</option>
+                        <option value="Laboratory">🔬 Laboratory Complaint</option>
+                        <option value="Hostel">🏠 Hostel Complaint</option>
+                        <option value="Cafeteria">🍽️ Cafeteria Complaint</option>
+                        <option value="Library">📚 Library Complaint</option>
+                        <option value="Transportation">🚌 Transportation Complaint</option>
+                        <option value="Infrastructure">🏗️ Infrastructure Complaint</option>
+                        <option value="Technology">💻 Technology Complaint</option>
+                        <option value="Administrative">📋 Administrative Complaint</option>
+                        <option value="Financial">💰 Financial Complaint</option>
+                        <option value="Security">🔒 Security Complaint</option>
+                        <option value="Health">🏥 Health Complaint</option>
+                        <option value="Other">📌 Other Complaint</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="category_reason">Reason for Change:</label>
+                    <textarea id="category_reason" name="category_reason" class="form-textarea" placeholder="Explain why you're changing the category..." rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="material-icons-round">update</i>
+                    Update Category
+                </button>
+            </form>
+        </div>
+        
+        <div class="description-section">
+            <h2 class="section-title">
+                <i class="material-icons-round">description</i>
+                Complaint Description
+            </h2>
+            <div class="description-content">{{ complaint.description }}</div>
+        </div>
+        
+        {% if complaint.admin_response %}
+        <div class="response-section">
+            <h2 class="section-title">
+                <i class="material-icons-round">check_circle</i>
+                Admin Response
+            </h2>
+            <div class="response-content">{{ complaint.admin_response }}</div>
+        </div>
+        {% endif %}
+        
+        <div class="action-buttons">
+            <a href="/admin/dashboard" class="btn btn-secondary">
+                <i class="material-icons-round">arrow_back</i>
+                Back to Dashboard
+            </a>
+            
+            {% if not complaint.assigned_staff %}
+            <a href="/admin/assign/{{ complaint.id }}" class="btn btn-primary">
+                <i class="material-icons-round">person_add</i>
+                Assign Staff
+            </a>
+            {% endif %}
+            
+            {% if complaint.status in ['Pending', 'Processing'] %}
+            <a href="/admin/resolve/{{ complaint.id }}" class="btn btn-primary">
+                <i class="material-icons-round">task_alt</i>
+                Resolve Complaint
+            </a>
+            {% endif %}
+            
+            <!-- Delete Complaint Button - Admin Only -->
+            <form action="/delete_complaint/{{ complaint.id }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this complaint? This action cannot be undone.')">
+                <button type="submit" class="btn btn-danger">
+                    <i class="material-icons-round">delete</i>
+                    Delete Complaint
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
